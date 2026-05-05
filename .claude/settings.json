@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash(npm run build)",
+      "Bash(npm start)",
+      "Bash(npm test)",
+      "Bash(npm install *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git branch *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(mkdir *)",
+      "Bash(node *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(firebase deploy *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write(*.js)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '✅ Fichier JS modifié — penser à tester avec npm start'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write(*.css)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '🎨 CSS modifié — vérifier le rendu visuel'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
