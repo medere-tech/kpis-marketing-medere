@@ -1677,13 +1677,15 @@ function EvolutionChart({ months }) {
               tickLine={false}
               axisLine={false}
               width={activeMetric === "visits" ? 52 : 36}
-              tickFormatter={(v) =>
-                activeMetric === "visits"
-                  ? v >= 1000
-                    ? `${(v / 1000).toFixed(0)}k`
-                    : v
-                  : `${v}%`
-              }
+              tickFormatter={(v) => {
+                if (activeMetric === "visits") {
+                  return v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v;
+                }
+                if (activeMetric === "leads") {
+                  return v;
+                }
+                return `${v}%`;
+              }}
             />
             <Tooltip
               content={<ChartTooltip metricConfig={mc} />}
